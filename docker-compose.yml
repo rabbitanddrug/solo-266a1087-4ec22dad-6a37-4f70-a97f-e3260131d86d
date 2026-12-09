@@ -1,0 +1,18 @@
+services:
+  pdf-recovery:
+    build: .
+    image: pdf-recovery:latest
+    container_name: pdf-recovery
+    ports:
+      - "8080:8080"
+    environment:
+      PDF_READONLY_DIR: /data/readonly
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: "8080"
+    volumes:
+      # 只读挂载：服务只能读取该目录中的 PDF，无法写回
+      - ./samples:/data/readonly:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
